@@ -117,3 +117,23 @@ document.addEventListener('keydown', event => {
     press(key);
   }
 });
+
+const darkMode = document.querySelector('#dark-mode');
+function applyTheme() {
+  document.body.classList.toggle('dark', darkMode.checked);
+}
+
+try {
+  darkMode.checked = localStorage.getItem('calculator.theme') === 'dark';
+} catch {
+  darkMode.checked = false;
+}
+applyTheme();
+darkMode.addEventListener('change', () => {
+  applyTheme();
+  try {
+    localStorage.setItem('calculator.theme', darkMode.checked ? 'dark' : 'light');
+  } catch {
+    // ブラウザが保存を制限している場合も、ページ内では切り替え可能。
+  }
+});
