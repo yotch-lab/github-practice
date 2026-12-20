@@ -2,6 +2,41 @@ const display = document.querySelector('output');
 const historyLine = document.querySelector('#history');
 let value = '0', left = null, op = '', fresh = true;
 
+const records = document.querySelector('#records');
+const clearAll = document.querySelector('#clear-all');
+
+function updateCount() {
+  const count = records.childElementCount;
+  document.querySelector('#count').textContent = count + '件';
+  clearAll.disabled = count === 0;
+}
+
+function recordCalculation(expression, result) {
+  const row = document.createElement('li');
+  const calculation = document.createElement('div');
+  const answer = document.createElement('strong');
+  const remove = document.createElement('button');
+  calculation.textContent = expression;
+  answer.textContent = result;
+  calculation.append(answer);
+  remove.textContent = '削除';
+  remove.setAttribute('aria-label', expression + result + ' の履歴を削除');
+  remove.addEventListener('click', () => {
+    row.remove();
+    updateCount();
+  });
+  row.append(calculation, remove);
+  records.prepend(row);
+  records.scrollTop = 0;
+  updateCount();
+}
+
+clearAll.addEventListener('click', () => {
+  if (!window.confirm('計算履歴をすべて削除しますか？')) return;
+  records.replaceChildren();
+  updateCount();
+});
+
 function reset() {
   value = '0';
   left = null;
@@ -53,6 +88,7 @@ function input(key) {
       return;
     }
     value = String(Number(result.toPrecision(15)));
+    recordCalculation(historyLine.textContent, value);
   }
   if (key !== '=') {
     left = Number(value);
@@ -74,6 +110,7 @@ document.querySelector('.keys').addEventListener('click', event => {
 const shortcuts = { '*': '×', '/': '÷', '-': '−', Enter: '=', Escape: 'AC', Backspace: '⌫' };
 document.addEventListener('keydown', event => {
   if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.key === 'Enter' && event.target.closest('aside button')) return;
   const key = shortcuts[event.key] || event.key;
   if (/^[0-9.+×÷−=]$/.test(key) || key === 'AC' || key === '⌫') {
     event.preventDefault();

@@ -34,3 +34,34 @@ button {
 button:hover { filter: brightness(.95); }
 button:active { transform: scale(.96); }
 button:focus-visible { outline: 3px solid #4073cc; }
+
+body { align-content: center; gap: 16px; }
+aside {
+  background: white; border-radius: 24px; padding: 20px;
+  box-shadow: 0 16px 48px #20385412;
+  width: min(100%,380px); min-width: 0;
+}
+h2 { margin: 0; font-size: 18px; }
+#count { font: 14px system-ui; color: #04695d; }
+aside button {
+  background: transparent; color: #a33d1e; font-size: 14px;
+  height: 40px; padding: 0 10px; border-radius: 10px;
+}
+aside button:enabled:hover { background: #fff0ea; }
+aside button:disabled { color: #758494; cursor: default; }
+ol { padding: 0; margin: 8px 0; list-style: none; max-height: 38vh; overflow: auto; }
+li {
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid #e4ecef; padding: 10px 0;
+  color: #536678; font-size: 15px; font-variant-numeric: tabular-nums;
+}
+li div { overflow-wrap: anywhere; }
+li strong { display: block; color: #04695d; font-size: 22px; }
+li button { flex-shrink: 0; }
+ol:not(:empty) + p { display: none; }
+aside p, footer { color: #546879; font-size: 13px; }
+footer { border-top: 1px solid #e4ecef; padding-top: 12px; }
+@media (min-width: 800px) {
+  body { grid-template-columns: 380px 340px; justify-content: center; align-items: start; }
+  ol { max-height: min(55vh, 420px); }
+}
