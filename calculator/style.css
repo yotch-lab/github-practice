@@ -1,0 +1,102 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100svh;
+  display: grid; place-items: center; padding: 16px;
+  background: linear-gradient(135deg,#edf6f4,#dce6f2);
+  color: #182f42; font-family: system-ui,sans-serif;
+}
+main {
+  width: min(100%,380px); min-width: 0; padding: clamp(16px,5vw,26px);
+  background: #fff; border-radius: 28px;
+  box-shadow: 0 20px 60px #2038541c;
+}
+header { display: flex; align-items: center; justify-content: space-between; }
+h1 { font-size: 19px; margin: 0; }
+header span { font: bold 11px Arial; letter-spacing: .18em; color: #427278; }
+section {
+  background: #183449; color: white; text-align: right;
+  border-radius: 18px; margin: 20px 0; padding: 18px;
+  font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+#history { min-height: 24px; color: #b3d9da; font-size: 16px; }
+output { display: block; font-size: clamp(36px,12vw,52px); line-height: 1.4; }
+output.small { font-size: clamp(20px,6vw,28px); }
+.keys { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+button {
+  font: 500 25px system-ui; border: 0; border-radius: 15px;
+  height: clamp(52px,9vh,68px); cursor: pointer;
+  color: inherit; background: #f0f4f8; touch-action: manipulation;
+}
+.wide { grid-column: span 2; }
+.clear { background: #ffebe3; color: #a33d1e; font-size: 21px; }
+.op { background: #daf3ed; color: #04695d; }
+.equal { background: #027568; color: white; }
+button:hover { filter: brightness(.95); }
+button:active { transform: scale(.96); }
+button:focus-visible { outline: 3px solid #4073cc; }
+
+body { align-content: center; gap: 16px; }
+aside {
+  background: white; border-radius: 24px; padding: 20px;
+  box-shadow: 0 16px 48px #20385412;
+  width: min(100%,380px); min-width: 0;
+}
+h2 { margin: 0; font-size: 18px; }
+#count { font: 14px system-ui; color: #04695d; }
+aside button {
+  background: transparent; color: #a33d1e; font-size: 14px;
+  height: 40px; padding: 0 10px; border-radius: 10px;
+}
+aside button:enabled:hover { background: #fff0ea; }
+aside button:disabled { color: #758494; cursor: default; }
+ol { padding: 0; margin: 8px 0; list-style: none; max-height: 38vh; overflow: auto; }
+li {
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid #e4ecef; padding: 10px 0;
+  color: #536678; font-size: 15px; font-variant-numeric: tabular-nums;
+}
+li div { overflow-wrap: anywhere; }
+li strong { display: block; color: #04695d; font-size: 22px; }
+li button { flex-shrink: 0; }
+ol:not(:empty) + p { display: none; }
+aside p, footer { color: #546879; font-size: 13px; }
+footer { border-top: 1px solid #e4ecef; padding-top: 12px; }
+@media (min-width: 800px) {
+  body { grid-template-columns: 380px 340px; justify-content: center; align-items: start; }
+  ol { max-height: min(55vh, 420px); }
+}
+.theme {
+  display: flex; align-items: center; gap: 10px; min-height: 40px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+}
+#dark-mode {
+  appearance: none; cursor: pointer; margin: 0; width: 46px; height: 26px;
+  background: #617487; border-radius: 20px;
+}
+#dark-mode::before {
+  content: ""; display: block; margin: 3px;
+  width: 20px; height: 20px; background: white; border-radius: 50%;
+}
+#dark-mode:checked { background: #62e2cd; }
+#dark-mode:checked::before { transform: translateX(20px); background: #102234; }
+#dark-mode:focus-visible { outline: 3px solid #3573ba; outline-offset: 3px; }
+body.dark {
+  color-scheme: dark; color: #eff6ff;
+  background: linear-gradient(135deg,#102b30,#0b1424);
+}
+.dark main, .dark aside { background: #192b3c; }
+.dark section { background: #091724; }
+.dark .keys button { background: #2b4054; }
+.dark .keys .op { color: #92f5e0; background: #164948; }
+.dark .keys .equal { color: #092a29; background: #62e2cd; }
+.dark .keys .clear { color: #ffbba6; background: #513638; }
+.dark #count, .dark li strong { color: #80e8d4; }
+.dark li, .dark footer, .dark aside p { color: #c0cfde; border-color: #395065; }
+.dark aside button:enabled { color: #ffbba6; }
+.dark aside button:enabled:hover { background: #513638; }
+.dark aside button:disabled { color: #a0b1bf; }
+.dark button:focus-visible, .dark #dark-mode:focus-visible { outline-color: #a5d6ff; }
+@media (forced-colors: active) {
+  #dark-mode { appearance: auto; }
+  #dark-mode::before { display: none; }
+}

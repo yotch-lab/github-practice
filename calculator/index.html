@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>電卓</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>電卓</h1>
+    <label class="theme">ダークモード<input id="dark-mode" type="checkbox" role="switch"></label>
+  </header>
+  <section aria-label="計算結果">
+    <div id="history"></div>
+    <output>0</output>
+  </section>
+  <div class="keys">
+    <button class="clear wide" aria-label="すべてクリア">AC</button>
+    <button aria-label="1文字削除">⌫</button><button class="op">÷</button>
+    <button>7</button><button>8</button><button>9</button><button class="op">×</button>
+    <button>4</button><button>5</button><button>6</button><button class="op">−</button>
+    <button>1</button><button>2</button><button>3</button><button class="op">+</button>
+    <button class="wide">0</button><button>.</button><button class="equal">=</button>
+  </div>
+</main>
+<aside aria-labelledby="title">
+  <header>
+    <h2 id="title">計算履歴 <span id="count">0件</span></h2>
+    <button id="clear-all" disabled>すべて削除</button>
+  </header>
+  <ol id="records"></ol>
+  <p>計算すると、ここに履歴が表示されます。</p>
+  <footer>ページを再読み込みすると履歴は消えます。</footer>
+</aside>
+</body>
+</html>
